@@ -40,6 +40,38 @@ void Midi::noteOff(uint8_t channel, uint8_t note, uint8_t velocity)
     sendMessage(midiMessage, sizeof(midiMessage));
 }
 
+void Midi::chordOn(uint8_t channel, std::vector<uint8_t> notes, uint8_t velocity)
+{
+    if (channel > 15 || velocity > 127 || notes.size() == 0 || notes.size() > 16)
+        return;
+
+    uint8_t midiMessage[1 + notes.size() * 2];
+    midiMessage[0] = (uint8_t)(0x90 | channel); // 0x90 : note on
+    uint8_t i = 1;
+    for (uint8_t note : notes) {
+        midiMessage[i++] = note;
+        midiMessage[i++] = velocity;
+    }
+
+    sendMessage(midiMessage, i);
+}
+
+void Midi::chordOff(uint8_t channel, std::vector<uint8_t> notes, uint8_t velocity)
+{
+    if (channel > 15 || velocity > 127 || notes.size() == 0 || notes.size() > 16)
+        return;
+
+    uint8_t midiMessage[1 + notes.size() * 2];
+    midiMessage[0] = (uint8_t)(0x80 | channel); // 0x80 : note off
+    uint8_t i = 1;
+    for (uint8_t note : notes) {
+        midiMessage[i++] = note;
+        midiMessage[i++] = velocity;
+    }
+
+    sendMessage(midiMessage, i);
+}
+
 void Midi::afterTouchPoly(uint8_t channel, uint8_t note, uint8_t pressure)
 {
         uint8_t midiMessage[] = {

@@ -9,6 +9,8 @@ class Midi {
 public:
     void noteOn(uint8_t channel, uint8_t note, uint8_t velocity);
     void noteOff(uint8_t channel, uint8_t note, uint8_t velocity);
+    void chordOn(uint8_t channel, std::vector<uint8_t> notes, uint8_t velocity);
+    void chordOff(uint8_t channel, std::vector<uint8_t> notes, uint8_t velocity);
     void afterTouchPoly(uint8_t channel, uint8_t note, uint8_t pressure);
     void controlChange(uint8_t channel, uint8_t controller, uint8_t value);
     void programChange(uint8_t channel, uint8_t program);
